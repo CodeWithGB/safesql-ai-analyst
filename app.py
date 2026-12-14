@@ -1,9 +1,16 @@
-﻿import streamlit as st
+﻿import os
+import streamlit as st
 from dotenv import load_dotenv
+from ingest import ingest_data, DB_PATH
 from core.database import get_schema_context
 from core.llm_agent import run_analysis_with_self_correction
 
 load_dotenv()
+
+# Ensure DuckDB file exists on Streamlit Cloud first boot
+if not os.path.exists(DB_PATH):
+    with st.spinner("Initializing DuckDB database from superstore.csv..."):
+        ingest_data()
 
 st.set_page_config(page_title="SafeSQL AI Business Analyst", layout="wide")
 st.title("SafeSQL AI Business Analyst")
@@ -15,7 +22,7 @@ with st.sidebar:
         schema_text = get_schema_context()
         st.code(schema_text, language="text")
     except Exception as e:
-        st.error(f"Database not initialized. Run `python ingest.py` first.\n\n{e}")
+        st.error(f"Database initialization failed.\n\n{e}")
         st.stop()
 
     st.subheader("Sample Questions")
