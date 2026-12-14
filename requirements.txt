@@ -4,3 +4,4 @@ google-genai>=0.3.0
 sqlglot>=25.0.0
 pandas>=2.2.0
 python-dotenv>=1.0.0
+plotly>=5.22.0
